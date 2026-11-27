@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Share — Surplus Food Redistribution Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9-9.5C1.5 7.5 4.5 4 8.5 4c2 0 3.5 1 3.5 1s1.5-1 3.5-1c4 0 7 3.5 5.5 7.5-2 5.15-9 9.5-9 9.5z"/>
+            <path d="M9 11h6"/>
+            <path d="M12 8v6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Food Share</span>
+          <span class="brand-tagline">Zero Waste Community</span>
+        </div>
+      </div>
+
+      <!-- Portal Mode Switcher -->
+      <div class="portal-switcher" role="tablist" aria-label="Dashboard Portal">
+        <button type="button" class="portal-btn active" data-portal="user" role="tab" aria-selected="true">
+          User Panel
+        </button>
+        <button type="button" class="portal-btn" data-portal="admin" role="tab" aria-selected="false">
+          Admin Panel
+        </button>
+      </div>
+
+      <!-- User Navigation -->
+      <nav id="userNav" class="nav-group" aria-label="User Dashboard Menu">
+        <p class="nav-label">Donor &amp; Community</p>
+        <button type="button" class="nav-item active" data-view="overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          </span>
+          <span>Dashboard Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-view="add-donation">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          </span>
+          <span>Add Food Donation</span>
+        </button>
+        <button type="button" class="nav-item" data-view="my-donations">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          </span>
+          <span>My Donations</span>
+          <span class="nav-badge" id="badgeMyDonations">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="pickup-requests">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </span>
+          <span>Pickup Requests</span>
+          <span class="nav-badge warn" id="badgePickupRequests">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="ngo-requests">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </span>
+          <span>NGO Requests</span>
+          <span class="nav-badge" id="badgeNgoRequests">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="history">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          </span>
+          <span>Donation History</span>
+        </button>
+        <button type="button" class="nav-item" data-view="notifications">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </span>
+          <span>Notifications</span>
+          <span class="nav-badge danger" id="badgeNotifications">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="profile">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          </span>
+          <span>Profile Settings</span>
+        </button>
+
+        <p class="nav-label">Smart Features</p>
+        <button type="button" class="nav-item" data-view="nearby-ngos">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span>Nearby NGO Finder</span>
+          <span class="nav-badge" id="badgeNearbyNgos">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="live-alerts">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+          </span>
+          <span>Live Alerts &amp; QR</span>
+          <span class="nav-badge danger" id="badgeExpiryAlerts">0</span>
+        </button>
+      </nav>
+
+      <!-- Admin Navigation -->
+      <nav id="adminNav" class="nav-group hidden" aria-label="Admin Dashboard Menu">
+        <p class="nav-label">Platform Administration</p>
+        <button type="button" class="nav-item active" data-view="admin-overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span>Admin Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-view="manage-donors">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span>Manage Donors</span>
+        </button>
+        <button type="button" class="nav-item" data-view="manage-ngos">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+          </span>
+          <span>Manage NGOs</span>
+        </button>
+        <button type="button" class="nav-item" data-view="donation-reports">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </span>
+          <span>Food Donation Reports</span>
+        </button>
+        <button type="button" class="nav-item" data-view="complaints">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </span>
+          <span>Complaints Management</span>
+          <span class="nav-badge danger" id="badgeComplaints">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="locations">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span>Location Management</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="impact-pill">
+          <span class="impact-dot"></span>
+          <div>
+            <strong id="sidebarMealsSaved">0 Meals Saved</strong>
+            <small>Community impact live</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard Overview</h1>
+            <p id="pageSubtitle" class="page-subtitle">Track surplus food donations, pickup requests, and community NGO needs.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="quickAddBtn">+ Add Food Donation</button>
+          <button type="button" class="icon-btn bell-btn" id="topbarBellBtn" aria-label="Open Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="bell-count hidden" id="topbarBellCount">0</span>
+          </button>
+          <button type="button" class="user-chip" id="topbarProfileBtn">
+            <span class="avatar" id="topbarAvatar">AR</span>
+            <span class="user-chip-info">
+              <strong id="topbarUserName">Adhi Kitchen</strong>
+              <small id="topbarUserRole">Verified Donor</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main id="mainContent" class="main-content">
+        <!-- ================= USER DASHBOARD VIEWS ================= -->
+
+        <!-- 1. Dashboard Overview -->
+        <section id="view-overview" class="view active">
+          <div class="hero-banner">
+            <div>
+              <span class="eyebrow">Food Share Live Network</span>
+              <h2>Share surplus food with local shelters &amp; NGOs in minutes</h2>
+              <p>Every meal listed is matched with verified nearby NGOs and pickup volunteers before expiry.</p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-light" data-goto="add-donation">AI Scan &amp; Donate</button>
+              <button type="button" class="btn btn-outline-light" data-goto="nearby-ngos">Nearby NGO Finder</button>
+              <button type="button" class="btn btn-outline-light" data-goto="live-alerts">Live Pickup &amp; QR</button>
+            </div>
+          </div>
+
+          <div id="overviewExpiryBanner" class="expiry-alert-strip hidden"></div>
+
+          <div class="stats-grid cols-4" id="userOverviewStats"></div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Food Donations</h3>
+                  <p>Your latest surplus listings and current status</p>
+                </div>
+                <button type="button" class="link-btn" data-goto="my-donations">View all</button>
+              </div>
+              <div id="overviewRecentDonations" class="list-stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Urgent NGO Needs</h3>
+                  <p>Requests waiting for fulfillment</p>
+                </div>
+                <button type="button" class="link-btn" data-goto="ngo-requests">See requests</button>
+              </div>
+              <div id="overviewUrgentNgos" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Add Food Donation -->
+        <section id="view-add-donation" class="view">
+          <!-- AI Food Recognition Panel -->
+          <div class="card ai-panel">
+            <div class="card-header">
+              <div>
+                <span class="ai-pill">AI Food Recognition</span>
+                <h3>Snap or Upload Food Photo for Instant Auto-Fill</h3>
+                <p>Analyzes dish type, freshness profile, estimated servings, and safe storage rules automatically.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" data-ai-sample="biryani">Sample: Cooked Meal</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-ai-sample="bakery">Sample: Bakery Box</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-ai-sample="produce">Sample: Fresh Produce</button>
+              </div>
+            </div>
+            <div class="ai-grid">
+              <label class="ai-dropzone" for="aiFoodImageInput">
+                <input type="file" id="aiFoodImageInput" accept="image/*" hidden />
+                <div id="aiPreviewWrap" class="ai-preview-wrap">
+                  <div class="ai-upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <strong>Upload Food Photo</strong>
+                  <small>Click to select JPG, PNG, or WebP (or pick a sample above)</small>
+                </div>
+                <img id="aiPreviewImage" class="ai-preview-img hidden" alt="Food preview for AI recognition" />
+              </label>
+
+              <div id="aiResultBox" class="ai-result-box">
+                <div class="ai-empty">
+                  <strong>Waiting for food image...</strong>
+                  <p>Upload a meal photo or click a sample button to run AI food recognition and auto-fill the donation form below.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>List Surplus Food for Donation</h3>
+                  <p>Provide accurate freshness and pickup details so nearby NGOs can respond quickly.</p>
+                </div>
+              </div>
+              <form id="addDonationForm" class="form-grid">
+                <div class="form-group span-2">
+                  <label for="foodTitle">Food Title / Description *</label>
+                  <input type="text" id="foodTitle" placeholder="e.g., Vegetable Biryani &amp; Raita Trays" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="foodCategory">Food Category *</label>
+                  <select id="foodCategory" required>
+                    <option value="Cooked Meals">Cooked Meals</option>
+                    <option value="Bakery & Bread">Bakery &amp; Bread</option>
+                    <option value="Fresh Produce">Fresh Produce</option>
+                    <option value="Packaged Goods">Packaged Goods</option>
+                    <option value="Dairy & Beverages">Dairy &amp; Beverages</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="foodQuantity">Quantity (Servings / Meals) *</label>
+                  <input type="number" id="foodQuantity" min="1" max="5000" placeholder="e.g., 35" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="foodWeight">Approx. Weight (kg)</label>
+                  <input type="number" id="foodWeight" min="0.5" step="0.5" placeholder="e.g., 12" />
+                </div>
+
+                <div class="form-group">
+                  <label for="foodExpiry">Best Before / Pickup By *</label>
+                  <input type="datetime-local" id="foodExpiry" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="foodLocation">Service Zone / Location *</label>
+                  <select id="foodLocation" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="foodDiet">Dietary &amp; Storage Type *</label>
+                  <select id="foodDiet" required>
+                    <option value="Vegetarian • Hot/Fresh">Vegetarian • Hot/Fresh</option>
+                    <option value="Vegan • Ambient">Vegan • Ambient</option>
+                    <option value="Non-Veg • Refrigerated">Non-Veg • Refrigerated</option>
+                    <option value="Vegetarian • Refrigerated">Vegetarian • Refrigerated</option>
+                    <option value="Packaged • Dry Storage">Packaged • Dry Storage</option>
+                  </select>
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="foodAddress">Exact Pickup Address *</label>
+                  <input type="text" id="foodAddress" placeholder="Building, Street, Landmark" required />
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="foodNotes">Handling Instructions / Allergens</label>
+                  <textarea id="foodNotes" rows="3" placeholder="Mention containers needed, parking access, or allergen notes..."></textarea>
+                </div>
+
+                <div class="form-actions span-2">
+                  <button type="reset" class="btn btn-secondary">Clear Form</button>
+                  <button type="submit" class="btn btn-primary">Publish Food Donation</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card info-card">
+              <h3>Food Safety Checklist</h3>
+              <ul class="checklist">
+                <li>Pack hot cooked meals in clean, covered food-grade containers.</li>
+                <li>Keep perishable dairy or meat chilled below 5°C until pickup.</li>
+                <li>Label allergens such as peanuts, dairy, gluten, or sesame clearly.</li>
+                <li>Set a realistic pickup deadline at least 2 hours before expiry.</li>
+              </ul>
+              <div class="tip-box">
+                <strong>Need quick pickup?</strong>
+                <p>Listings marked with clear location zones appear immediately in the Admin Dispatch &amp; NGO Pickup queue.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. My Donations -->
+        <section id="view-my-donations" class="view">
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="myDonationsSearch" placeholder="Search your donations by item or zone..." />
+              </div>
+              <div class="filter-pills" id="myDonationsFilter">
+                <button type="button" class="pill active" data-status="all">All</button>
+                <button type="button" class="pill" data-status="Available">Available</button>
+                <button type="button" class="pill" data-status="Pending">Pending</button>
+                <button type="button" class="pill" data-status="Approved">Approved</button>
+                <button type="button" class="pill" data-status="Delivered">Delivered</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Food Item</th>
+                    <th>Category</th>
+                    <th>Qty / Weight</th>
+                    <th>Location</th>
+                    <th>Pickup By</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="myDonationsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Pickup Requests -->
+        <section id="view-pickup-requests" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Incoming Pickup Requests</h3>
+                <p>Approve NGO or volunteer pickup slots and confirm handoffs when delivered.</p>
+              </div>
+              <div class="filter-pills" id="pickupFilter">
+                <button type="button" class="pill active" data-status="all">All</button>
+                <button type="button" class="pill" data-status="Pending">Pending</button>
+                <button type="button" class="pill" data-status="Approved">Approved</button>
+                <button type="button" class="pill" data-status="Delivered">Delivered</button>
+              </div>
+            </div>
+            <div id="pickupRequestsList" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- 5. NGO Requests -->
+        <section id="view-ngo-requests" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Active NGO Food Requests</h3>
+                <p>Verified community kitchens and shelters looking for specific meals or supplies.</p>
+              </div>
+              <select id="ngoUrgencyFilter" class="compact-select" aria-label="Filter by urgency">
+                <option value="all">All Urgency Levels</option>
+                <option value="High">High Urgency</option>
+                <option value="Medium">Medium Urgency</option>
+                <option value="Low">Standard</option>
+              </select>
+            </div>
+            <div id="ngoRequestsList" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- 6. Donation History -->
+        <section id="view-history" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Donation History &amp; Impact Ledger</h3>
+                <p>Completed and archived food shares with recipient NGO details.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportUserHistoryBtn">Download CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Donation ID</th>
+                    <th>Food Item</th>
+                    <th>Meals</th>
+                    <th>Recipient NGO</th>
+                    <th>Location</th>
+                    <th>Completed Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Notifications -->
+        <section id="view-notifications" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Notifications Center</h3>
+                <p>Real-time updates on pickups, approvals, NGO alerts, and admin notices.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark All Read</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="clearReadNotifBtn">Clear Read</button>
+              </div>
+            </div>
+            <div id="notificationsList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <!-- 8. Profile Settings -->
+        <section id="view-profile" class="view">
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Profile &amp; Account Settings</h3>
+                  <p>Update your organization details, default pickup address, and alert preferences.</p>
+                </div>
+              </div>
+              <form id="profileForm" class="form-grid">
+                <div class="form-group">
+                  <label for="profileName">Full Name / Organization *</label>
+                  <input type="text" id="profileName" required />
+                </div>
+                <div class="form-group">
+                  <label for="profileRole">Account Type</label>
+                  <select id="profileRole">
+                    <option value="Verified Donor">Verified Donor (Restaurant / Caterer)</option>
+                    <option value="Individual Donor">Individual Donor</option>
+                    <option value="Community Kitchen">Community Kitchen</option>
+                    <option value="Volunteer Driver">Volunteer Driver</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="profileEmail">Email Address *</label>
+                  <input type="email" id="profileEmail" required />
+                </div>
+                <div class="form-group">
+                  <label for="profilePhone">Phone Number *</label>
+                  <input type="tel" id="profilePhone" required />
+                </div>
+                <div class="form-group">
+                  <label for="profileZone">Default Service Zone</label>
+                  <select id="profileZone"></select>
+                </div>
+                <div class="form-group">
+                  <label for="profileAddress">Default Pickup Address</label>
+                  <input type="text" id="profileAddress" />
+                </div>
+                <div class="form-group span-2">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="profileNotifyPickup" />
+                    <span>Receive instant alerts when an NGO requests a pickup</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="profileNotifyUrgent" />
+                    <span>Notify me about urgent NGO food shortages in my zone</span>
+                  </label>
+                </div>
+                <div class="form-actions span-2">
+                  <button type="button" class="btn btn-danger-outline" id="resetDemoBtn">Reset Demo Data</button>
+                  <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Report an Issue / Complaint</h3>
+              <p class="muted-text">Having trouble with a pickup or NGO handoff? Submit a ticket directly to the Admin Complaints queue.</p>
+              <form id="submitComplaintForm" class="form-grid single-col">
+                <div class="form-group">
+                  <label for="complaintSubject">Subject *</label>
+                  <input type="text" id="complaintSubject" placeholder="e.g., Delayed pickup window" required />
+                </div>
+                <div class="form-group">
+                  <label for="complaintPriority">Priority</label>
+                  <select id="complaintPriority">
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="complaintDetails">Details *</label>
+                  <textarea id="complaintDetails" rows="4" placeholder="Describe what happened..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-secondary">Submit Complaint</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8b. Nearby NGO Finder -->
+        <section id="view-nearby-ngos" class="view">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h3>Nearby NGO Finder &amp; Smart Matching</h3>
+                <p class="muted-text">Discover verified shelters and community kitchens closest to your pickup zone.</p>
+              </div>
+              <div class="btn-row">
+                <select id="finderOriginSelect" class="compact-select" aria-label="Select your pickup zone"></select>
+                <select id="finderRadiusSelect" class="compact-select" aria-label="Filter by max distance">
+                  <option value="all">Any Distance</option>
+                  <option value="3">Within 3 km</option>
+                  <option value="6">Within 6 km</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" id="detectGpsBtn">Detect My Location</button>
+              </div>
+            </div>
+
+            <div class="grid-2-1">
+              <div class="radar-card">
+                <div class="radar-head">
+                  <span id="finderOriginLabel">Origin: Downtown Core</span>
+                  <span class="badge badge-success" id="finderMatchCount">0 NGOs nearby</span>
+                </div>
+                <div id="ngoRadarMap" class="ngo-radar-map" aria-label="Nearby NGO proximity map"></div>
+              </div>
+
+              <div id="nearbyNgoList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8c. Live Alerts, Real-Time Pickup & QR Verification -->
+        <section id="view-live-alerts" class="view">
+          <div class="grid-2-1">
+            <!-- Real-Time Food Pickup Tracker -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Real-Time Food Pickup Tracker</h3>
+                  <p>Live volunteer dispatch status, dynamic ETA countdowns, and route progress.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="simulatePickupTickBtn">Simulate Live Step</button>
+              </div>
+              <div id="livePickupTrackerList" class="list-stack"></div>
+            </div>
+
+            <!-- QR Code Donation Verification -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>QR Code Donation Verification</h3>
+                  <p>Scan or enter a donation QR token at handoff to confirm delivery.</p>
+                </div>
+              </div>
+              <form id="qrVerifyForm" class="form-grid single-col">
+                <div class="form-group">
+                  <label for="qrTokenInput">Verification Token / QR Code *</label>
+                  <input type="text" id="qrTokenInput" placeholder="e.g., FS-QR-FD1003-9214" required />
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Verify &amp; Complete Handover</button>
+                  <button type="button" class="btn btn-secondary" id="qrQuickFillBtn">Auto-Fill Next Approved</button>
+                </div>
+              </form>
+              <div id="qrVerifyStatusBox" class="qr-status-box">
+                <small>Enter a token from any donation QR pass to verify pickup or delivery.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Food Expiry Alerts -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Real-Time Food Expiry Alerts</h3>
+                <p>Live countdown timers for active food listings. Prioritize items expiring within 4 hours.</p>
+              </div>
+              <span class="badge badge-warn" id="liveClockLabel">Live Monitor Active</span>
+            </div>
+            <div id="expiryAlertsList" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- ================= ADMIN DASHBOARD VIEWS ================= -->
+
+        <!-- 9. Admin Overview -->
+        <section id="view-admin-overview" class="view">
+          <div class="stats-grid cols-3" id="adminOverviewStats"></div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Donations by Food Category</h3>
+                  <p>Live distribution across all platform listings</p>
+                </div>
+                <button type="button" class="link-btn" data-goto="donation-reports">Full reports</button>
+              </div>
+              <div id="adminCategoryChart" class="chart-bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Pending Admin Actions</h3>
+                  <p>Approvals &amp; escalations needing attention</p>
+                </div>
+              </div>
+              <div id="adminActionQueue" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Manage Donors -->
+        <section id="view-manage-donors" class="view">
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="donorSearch" placeholder="Search donors by name, type, or zone..." />
+              </div>
+              <div class="filter-pills" id="donorStatusFilter">
+                <button type="button" class="pill active" data-status="all">All</button>
+                <button type="button" class="pill" data-status="Verified">Verified</button>
+                <button type="button" class="pill" data-status="Pending">Pending</button>
+                <button type="button" class="pill" data-status="Suspended">Suspended</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Donor Name</th>
+                    <th>Category / Type</th>
+                    <th>Location</th>
+                    <th>Donations</th>
+                    <th>Meals Shared</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="manageDonorsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. Manage NGOs -->
+        <section id="view-manage-ngos" class="view">
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <input type="search" id="ngoSearch" placeholder="Search NGOs by name, registration ID, or zone..." />
+              </div>
+              <div class="filter-pills" id="ngoStatusFilter">
+                <button type="button" class="pill active" data-status="all">All</button>
+                <button type="button" class="pill" data-status="Verified">Verified</button>
+                <button type="button" class="pill" data-status="Pending">Pending</button>
+                <button type="button" class="pill" data-status="Suspended">Suspended</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>NGO Name</th>
+                    <th>Reg. ID</th>
+                    <th>Service Zone</th>
+                    <th>Daily Capacity</th>
+                    <th>Deliveries Completed</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="manageNgosTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. Food Donation Reports -->
+        <section id="view-donation-reports" class="view">
+          <div class="stats-grid cols-4" id="reportSummaryStats"></div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="btn-row">
+                <select id="reportCategoryFilter" class="compact-select" aria-label="Filter report by category">
+                  <option value="all">All Categories</option>
+                  <option value="Cooked Meals">Cooked Meals</option>
+                  <option value="Bakery & Bread">Bakery &amp; Bread</option>
+                  <option value="Fresh Produce">Fresh Produce</option>
+                  <option value="Packaged Goods">Packaged Goods</option>
+                  <option value="Dairy & Beverages">Dairy &amp; Beverages</option>
+                </select>
+                <select id="reportStatusFilter" class="compact-select" aria-label="Filter report by status">
+                  <option value="all">All Statuses</option>
+                  <option value="Available">Available</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="exportAdminReportBtn">Export CSV Report</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Donor</th>
+                    <th>Food Item</th>
+                    <th>Category</th>
+                    <th>Meals / kg</th>
+                    <th>Location</th>
+                    <th>Assigned NGO</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="donationReportsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. Complaints Management -->
+        <section id="view-complaints" class="view">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h3>Complaints &amp; Safety Escalations</h3>
+                <p class="muted-text">Review donor/NGO disputes, missed pickups, and food quality reports.</p>
+              </div>
+              <div class="filter-pills" id="complaintStatusFilter">
+                <button type="button" class="pill active" data-status="all">All</button>
+                <button type="button" class="pill" data-status="Open">Open</button>
+                <button type="button" class="pill" data-status="In Review">In Review</button>
+                <button type="button" class="pill" data-status="Resolved">Resolved</button>
+              </div>
+            </div>
+            <div id="complaintsList" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- 14. Location Management -->
+        <section id="view-locations" class="view">
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Active Service Locations &amp; Zones</h3>
+                  <p>Enable or pause coverage zones for pickups and NGO dispatch.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Zone Name</th>
+                      <th>City / District</th>
+                      <th>Hub Coordinator</th>
+                      <th>Active Donations</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="locationsTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Add New Location</h3>
+              <p class="muted-text">Expand Food Share pickup coverage to a new neighborhood or hub.</p>
+              <form id="addLocationForm" class="form-grid single-col">
+                <div class="form-group">
+                  <label for="locZoneName">Zone / Neighborhood *</label>
+                  <input type="text" id="locZoneName" placeholder="e.g., Harbor View" required />
+                </div>
+                <div class="form-group">
+                  <label for="locCity">City / District *</label>
+                  <input type="text" id="locCity" placeholder="e.g., Metro Central" required />
+                </div>
+                <div class="form-group">
+                  <label for="locCoordinator">Hub Coordinator *</label>
+                  <input type="text" id="locCoordinator" placeholder="e.g., Priya Nair" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Add Service Location</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- QR Code Pass Modal -->
+  <div id="qrModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="qrModalTitle">Donation QR Verification Pass</h3>
+          <p id="qrModalSub" class="muted-text"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeQrModalBtn" aria-label="Close QR Modal">&times;</button>
+      </div>
+      <div class="qr-pass-body">
+        <div id="qrSvgContainer" class="qr-svg-frame"></div>
+        <div class="qr-token-pill" id="qrModalToken">FS-QR-0000</div>
+        <p class="muted-text" id="qrModalMeta"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="copyQrTokenBtn">Copy Token</button>
+        <button type="button" class="btn btn-primary btn-sm" id="verifyFromModalBtn">Verify Handover Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
